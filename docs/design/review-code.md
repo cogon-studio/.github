@@ -1,0 +1,15 @@
+# Code and regression review
+
+No remaining actionable correctness or regression findings after the homepage route correction described below.
+
+Reviewed `/private/tmp/cogon-editorial-review.diff`, the approved design brief, the current homepage/layout/global CSS/initial-load script, and the installed mode-watcher implementation. No implementation changes or repeated test/build runs were made.
+
+- **Resolved P1 — SSR homepage used brand chrome (`src/routes/+layout.svelte:14`).** Integration inspection found that comparing `page.url.pathname` to `$app/paths.base` failed during prerendering when relative paths made `base` equal `.`. The generated homepage therefore initially used the brand header/footer and theme-color values, with correction only after hydration. The replacement, `$derived(page.route.id === '/')`, correctly identifies the matched homepage during SSR and client navigation independently of the deployment base. My initial static review missed the relative-base SSR behavior. Shared navigation and image paths continue to use `base`; the brand route retains its separate route ID, theme switch, and inherited tokens.
+- Editorial overrides are confined to the homepage wrappers, with a deliberate body background override while that wrapper exists. Svelte component styles do not leak homepage typography into the brand page.
+- Product selection waits for Svelte's DOM update before opening the native dialog; close and Escape clear selection and restore the invoking control's focus. Product feature/tag/detail data and outbound destinations remain present.
+- The initial script bypasses the splash on the homepage; direct brand-route loads retain the existing bounded splash. Removing the initial shell's inert/aria-hidden attributes permits the server-rendered content to remain accessible when JavaScript is disabled.
+- Product images declare dimensions and lazy loading; the three WebP files total approximately 450 KB. No unexpected runtime dependency or animation overhead was introduced.
+
+Independently parsed the fresh production artifacts: `build/index.html` contains the editorial wordmark, both editorial wrappers, the footer mark, no brand theme actions, and two ivory theme-color values. `build/brand-identity.html` contains no editorial wrapper/wordmark/footer image, retains its theme actions, and retains white/dark theme-color values. This confirms correct prerendered chrome before hydration. The integrator additionally reports 10/10 initial-load tests, 2/2 production-output tests, zero svelte-check errors/warnings, and a passing build.
+
+Verification gaps: browser access was prohibited, so responsive rendering, actual focus behavior, client navigation between home and brand, hydration console output, and visual fidelity were not exercised. In particular, mode-watcher resets the document root's color scheme to the user's preference after mount, while homepage/body rules request light; viewport scrollbar appearance under a dark preference remains a browser-only visual check.

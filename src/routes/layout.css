@@ -2,6 +2,19 @@
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
 @import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/inter';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/newsreader/latin-400.css';
+@import '@fontsource/fraunces/latin-400.css';
+@import '@fontsource/eb-garamond/latin-400.css';
+@import '@fontsource/libre-caslon-display/latin-400.css';
+@import '@fontsource/bodoni-moda/latin-400.css';
+@import '@fontsource/lora/latin-400.css';
+@import '@fontsource/playfair-display/latin-400.css';
+@import '@fontsource/gloock/latin-400.css';
+@import '@fontsource-variable/manrope';
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
 @import '@fontsource/ibm-plex-mono/600.css';
@@ -10,6 +23,18 @@
 
 /* cogon.studio — forest ink + lime. Marketing is load-bearing, not a quiet cash desk. */
 :root {
+	--theme-duration: 700ms;
+	--theme-ease: cubic-bezier(.4, 0, .2, 1);
+	--editorial-paper: #f5f1df;
+	--editorial-ink: #193d32;
+	--editorial-olive: #355a40;
+	--editorial-line: #c6cbb0;
+	--editorial-muted: #304f46;
+	--editorial-earth: #754024;
+	--editorial-sage: #e3e9d5;
+	--editorial-sun: #eee2b9;
+	--editorial-serif: 'Instrument Serif', Georgia, serif;
+	--editorial-sans: 'Inter Variable', Arial, sans-serif;
 	--background: #ffffff;
 	--foreground: #163300;
 	--card: #ffffff;
@@ -68,6 +93,14 @@
 }
 
 .dark {
+	--editorial-paper: #14251f;
+	--editorial-ink: #f0ecd9;
+	--editorial-olive: #b6caa2;
+	--editorial-line: #425448;
+	--editorial-muted: #c7d2c0;
+	--editorial-earth: #e0b58b;
+	--editorial-sage: #1b3027;
+	--editorial-sun: #3b3d2a;
 	--background: #0f160c;
 	--foreground: #e7f0e2;
 	--card: #162014;
@@ -158,7 +191,7 @@
 	}
 
 	html {
-		@apply font-sans scroll-smooth;
+		@apply font-sans;
 		text-rendering: optimizeLegibility;
 	}
 
@@ -337,4 +370,16 @@ html[data-splash='releasing'] #initial-splash {
 		stroke-dashoffset: 0;
 		animation: none;
 	}
+}
+
+body:has(.editorial-home) { background: var(--editorial-paper); color: var(--editorial-ink); }
+:where(body:has(.editorial-home), .editorial-home, .editorial-home *) {
+	transition: color var(--theme-duration) var(--theme-ease), background-color var(--theme-duration) var(--theme-ease), border-color var(--theme-duration) var(--theme-ease);
+}
+.editorial-home { --background: var(--editorial-paper); --foreground: var(--editorial-ink); --primary: var(--editorial-olive); --primary-foreground: var(--editorial-paper); --border: var(--editorial-line); --ring: var(--editorial-olive); --editorial-sans: 'Manrope Variable', Arial, sans-serif; }
+
+/* Native anchor navigation keeps URL fragments and browser history intact. */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
 }

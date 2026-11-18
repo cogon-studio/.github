@@ -18,7 +18,7 @@ function createStorage(initial = {}) {
 	};
 }
 
-function boot({ mode, splashComplete, reducedMotion = false, darkSystem = false } = {}) {
+function boot({ mode, splashComplete, reducedMotion = false, darkSystem = false, pathname = '/brand-identity' } = {}) {
 	const classes = new Set();
 	const attributes = new Map();
 	const timers = [];
@@ -43,6 +43,7 @@ function boot({ mode, splashComplete, reducedMotion = false, darkSystem = false 
 	const window = {};
 	const context = {
 		window,
+		location: { pathname },
 		document: {
 			documentElement: root,
 			getElementById: (id) => (id === 'app-shell' ? shell : id === 'initial-splash' ? splash : null)
@@ -146,4 +147,36 @@ test('reduced motion preserves the gate without a fade', () => {
 
 	assert.equal(state.root.dataset.splash, 'done');
 	assert.equal(state.timers.some((timer) => timer.delay === 260), false);
+});
+
+test('homepage renders immediately without a splash or accessibility gate', () => {
+	for (const pathname of ['/', '/preview/']) {
+		const state = boot({ pathname, darkSystem: true });
+		state.window.__cogonSyncSplash();
+		assert.equal(state.root.dataset.splash, 'done');
+		assert.equal(state.root.style.colorScheme, 'dark');
+		assert.equal(state.shell.inert, false);
+		assert.equal(state.timers.length, 0);
+	}
+});
+
+test('homepage respects an explicit theme over the system preference before hydration', () => {
+	for (const mode of ['light', 'dark']) {
+		const state = boot({ pathname: '/', mode, darkSystem: mode === 'light' });
+		assert.equal(state.root.style.colorScheme, mode);
+		assert.equal(state.root.dataset.splash, 'done');
+	}
+});
+
+test('server-rendered content is accessible without JavaScript', () => {
+	assert.match(template, /id="app-shell" style="display: contents">/);
+	assert.doesNotMatch(template, /id="app-shell"[^>]*(?:inert|aria-hidden)/);
+});
+
+test('brand pages under a deployment base retain saved theme and splash readiness', () => {
+	const state = boot({ pathname: '/preview/brand-identity/', mode: 'dark' });
+	state.window.__cogonSyncSplash();
+	assert.equal(state.root.style.colorScheme, 'dark');
+	assert.equal(state.root.dataset.splash, 'active');
+	assert.equal(state.shell.inert, true);
 });

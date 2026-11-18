@@ -9,6 +9,7 @@
 				const root = document.documentElement;
 				const modeKey = 'mode-watcher-mode';
 				const splashKey = 'cogon-splash-complete';
+				const isEditorial = !/\/brand-identity\/?$/.test(location.pathname);
 				const minimumMs = 1400;
 				const maximumMs = 8000;
 				const fadeMs = 260;
@@ -31,9 +32,9 @@
 					localStorage.setItem(modeKey, storedMode);
 				} catch {}
 
-				let shouldShowSplash = true;
+				let shouldShowSplash = !isEditorial;
 				try {
-					shouldShowSplash = sessionStorage.getItem(splashKey) !== 'true';
+					shouldShowSplash = !isEditorial && sessionStorage.getItem(splashKey) !== 'true';
 				} catch {}
 
 				root.dataset.splash = shouldShowSplash ? 'active' : 'done';
@@ -101,8 +102,8 @@
 		STRUCTURE: Wise Platform section order — hero type, video, proof, two tracks, product tabs, delivery, partnering, standards, close.
 		STORY: A founder sees a desk that holds, then emails a real next step.
 		-->
-		<div id="app-shell" style="display: contents" inert aria-hidden="true">%sveltekit.body%</div>
-		<div id="initial-splash" role="status" aria-live="polite" aria-label="Loading cogon.studio">
+		<div id="app-shell" style="display: contents">%sveltekit.body%</div>
+		<div id="initial-splash" aria-hidden="true" role="status" aria-live="polite" aria-label="Loading cogon.studio">
 			<div class="splash-logo" aria-hidden="true">
 				<svg viewBox="0 0 256 256" width="112" height="112">
 					<g class="splash-logo__fills">
