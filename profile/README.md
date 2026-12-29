@@ -4,7 +4,7 @@
 
 ### OwlHelper for Mac
 
-Dim or invert bright PDFs, slides and web pages in Dark Mode. OwlHelper processes each display locally and skips redraws when nothing changes.
+OwlHelper is an open-source macOS menu bar app that dims or inverts bright PDFs, slides and web pages in Dark Mode. It processes each display locally.
 
 [Try the preview](https://cogon.studio/owlhelper/) · [Download for Mac](https://github.com/thanhhoa214/homebrew-owlhelper/releases/latest) · [Source code](https://github.com/cogon-studio/owlhelper) · [Homebrew](https://github.com/thanhhoa214/homebrew-owlhelper#install)
 

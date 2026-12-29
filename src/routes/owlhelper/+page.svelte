@@ -6,7 +6,7 @@
 	const tap = 'https://github.com/thanhhoa214/homebrew-owlhelper';
 	const download = `${tap}/releases/download/v1.0.1/OwlHelper-1.0.1.dmg`;
 	const title = 'OwlHelper for Mac | cogon.studio';
-	const description = 'Dim bright PDFs, slides and web pages in macOS Dark Mode. OwlHelper works from the menu bar and processes each display locally.';
+	const description = 'OwlHelper is a free, open-source macOS menu bar app that dims bright PDFs, slides and web pages in Dark Mode. It processes each display locally.';
 </script>
 
 <svelte:head>
@@ -28,7 +28,7 @@
 				<a class="download" href={download}>Download for Mac</a>
 				<a href="#install">Install with Homebrew</a>
 			</div>
-			<p class="meta">Free and open source · macOS 14+ · Apple silicon and Intel</p>
+			<p class="meta">Free and <a href={source}>open source</a> under the <a href={`${source}/blob/main/LICENSE`}>MIT license</a>.<br />macOS 14+ · Apple silicon and Intel</p>
 		</div>
 		<OwlPreview interactive />
 	</header>
@@ -56,6 +56,7 @@
 		<h2>Why screen access?</h2>
 		<div>
 			<p>OwlHelper needs to see the pixels on your displays to find bright areas. It processes frames in memory on your Mac. It never saves or uploads them.</p>
+			<p>OwlHelper is open source. You can inspect <a href={`${source}/blob/main/Sources/main.swift`}>how screen capture works</a>, review the <a href={`${source}/blob/main/Sources/Mask.msl`}>pixel filter</a> or <a href={`${source}#build-from-source`}>build the app yourself</a>.</p>
 			<p>The switch at the top of the menu stops capture. You can also revoke access in System Settings.</p>
 			<div class="links">
 				<a href={source}>View source on GitHub ↗</a>

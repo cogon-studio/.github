@@ -73,7 +73,7 @@
 				'Adjusts each display independently',
 				'Skips redraws when the screen stays still'
 			],
-			tags: ['Menu bar', 'Apple silicon', 'Intel', 'Homebrew'],
+			tags: ['Open source', 'Menu bar', 'Apple silicon', 'Intel', 'Homebrew'],
 			href: `${base}/owlhelper/`
 		}
 	] as const;
