@@ -2,6 +2,7 @@
 	import { base } from '$app/paths';
 	import OwlPreview from '$lib/components/owl-preview.svelte';
 
+	const source = 'https://github.com/cogon-studio/owlhelper';
 	const tap = 'https://github.com/thanhhoa214/homebrew-owlhelper';
 	const download = `${tap}/releases/download/v1.0.1/OwlHelper-1.0.1.dmg`;
 	const title = 'OwlHelper for Mac | cogon.studio';
@@ -27,7 +28,7 @@
 				<a class="download" href={download}>Download for Mac</a>
 				<a href="#install">Install with Homebrew</a>
 			</div>
-			<p class="meta">Free · macOS 14+ · Apple silicon and Intel</p>
+			<p class="meta">Free and open source · macOS 14+ · Apple silicon and Intel</p>
 		</div>
 		<OwlPreview interactive />
 	</header>
@@ -57,8 +58,8 @@
 			<p>OwlHelper needs to see the pixels on your displays to find bright areas. It processes frames in memory on your Mac. It never saves or uploads them.</p>
 			<p>The switch at the top of the menu stops capture. You can also revoke access in System Settings.</p>
 			<div class="links">
-				<a href={tap}>OwlHelper on GitHub ↗</a>
-				<a href={`${tap}/issues`}>Report an issue ↗</a>
+				<a href={source}>View source on GitHub ↗</a>
+				<a href={`${source}/issues`}>Report an issue ↗</a>
 			</div>
 		</div>
 	</section>
