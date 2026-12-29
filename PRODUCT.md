@@ -30,10 +30,11 @@ In-house development.
 - **Lean Photos** — iOS Expo client. Media stays on the device. Clear commits through Apple into Recently Deleted and cannot be restored by the app.
 - **Local Git** — iOS 26. Syncs an On My iPhone folder with a writable GitHub repository. No force-push or rebase.
 - **Podspace** — Desktop. Websites become isolated windows, grouped in Spaces, separated by Profiles.
+- **OwlHelper** — macOS 14+. Dims or inverts large bright regions in Dark Mode. Processes each display locally.
 
 ## Evidence
 
-Early studio. Do not invent customer logos, volumes, or testimonials. Repositories stay private.
+Early studio. Do not invent customer logos, volumes, or testimonials. Only OwlHelper is approved for open-source publication.
 
 ## Constraints
 

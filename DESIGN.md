@@ -15,7 +15,7 @@ Section order follows a platform landing, not a feature grid:
 1. Centered uppercase promise and a lime pill
 2. Wide hero loop with a pause control
 3. Three short in-house points
-4. Three in-house products: Lean Photos, Local Git, Podspace
+4. Four in-house products including Lean Photos, Local Git, Podspace and OwlHelper
 5. Closing line
 
 ### Brand standard (`src/routes/brand-identity/+page.svelte`)

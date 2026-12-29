@@ -3,6 +3,7 @@
 	import { base } from '$app/paths';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import MediaFrame from '$lib/components/media-frame.svelte';
+	import OwlPreview from '$lib/components/owl-preview.svelte';
 	import { brandGuidelines } from '$lib/brand/guidelines.js';
 
 	const siteUrl = 'https://cogon.studio/';
@@ -61,6 +62,19 @@
 			alt: 'Desktop window of Podspace: several website apps as isolated windows grouped into a Space, with a profile switcher in lime on a forest frame. No real company logos, 16:10.',
 			href: 'https://podspace.cogon.studio',
 			more: 'Each site runs in its own window. Spaces group those windows. A Profile is one account, so two logins for the same site stay apart. A catalog of common web apps is included, and any URL can be added.'
+		},
+		{
+			name: 'OwlHelper',
+			platform: 'macOS 14+',
+			features: [
+				'Softens bright pages in Dark Mode',
+				'Dims or inverts large white areas',
+				'Leaves surrounding dark windows alone',
+				'Adjusts each display independently',
+				'Skips redraws when the screen stays still'
+			],
+			tags: ['Menu bar', 'Apple silicon', 'Intel', 'Homebrew'],
+			href: `${base}/owlhelper/`
 		}
 	] as const;
 
@@ -83,9 +97,10 @@
 	] as const;
 
 	let dialog = $state<HTMLDialogElement>();
-	let selected = $state<(typeof products)[number] | null>(null);
+	type DialogProduct = Extract<(typeof products)[number], { more: string }>;
+	let selected = $state<DialogProduct | null>(null);
 
-	async function openProduct(product: (typeof products)[number]) {
+	async function openProduct(product: DialogProduct) {
 		selected = product;
 		await tick();
 		dialog?.showModal();
@@ -193,7 +208,11 @@
 	<ul>
 		{#each products as product}
 			<li>
-				<MediaFrame src={product.image} width={1200} height={750} alt={product.alt} />
+				{#if 'image' in product}
+					<MediaFrame src={product.image} width={1200} height={750} alt={product.alt} />
+				{:else}
+					<OwlPreview />
+				{/if}
 				<p class="badge">{product.platform}</p>
 				<h3>{product.name}</h3>
 				<ul class="features">
@@ -206,7 +225,11 @@
 						<li>{tag}</li>
 					{/each}
 				</ul>
-				<button type="button" onclick={() => openProduct(product)}>Details</button>
+				{#if 'more' in product}
+					<button type="button" onclick={() => openProduct(product)}>Details</button>
+				{:else}
+					<a href={product.href}>Explore OwlHelper</a>
+				{/if}
 			</li>
 		{/each}
 	</ul>
@@ -449,8 +472,8 @@
 
 	.products > ul {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3rem 1.5rem;
 		margin: 1.5rem 0 0;
 		padding: 0;
 		list-style: none;
@@ -526,7 +549,8 @@
 		font-weight: 650;
 	}
 
-	.products > ul > li > button {
+	.products > ul > li > :is(button, a) {
+		display: inline-block;
 		margin-top: 1rem;
 		border: 0;
 		border-radius: 999px;
@@ -596,10 +620,13 @@
 	}
 
 	@media (max-width: 60rem) {
-		.products > ul,
 		.pride-card {
 			grid-template-columns: 1fr;
 		}
+	}
+
+	@media (max-width: 44rem) {
+		.products > ul { grid-template-columns: 1fr; }
 	}
 
 	@media (prefers-reduced-motion: reduce) {

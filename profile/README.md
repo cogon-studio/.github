@@ -2,6 +2,12 @@
 
 **In-house software.** We design, build, and run our own products.
 
+### OwlHelper for Mac
+
+Dim or invert bright PDFs, slides and web pages in Dark Mode. OwlHelper processes each display locally and skips redraws when nothing changes.
+
+[Try the preview](https://cogon.studio/owlhelper/) · [Download for Mac](https://github.com/thanhhoa214/homebrew-owlhelper/releases/latest) · [Homebrew](https://github.com/thanhhoa214/homebrew-owlhelper#install)
+
 ### Links
 
 - [Studio home](https://cogon.studio/)
