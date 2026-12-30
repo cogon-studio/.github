@@ -4,7 +4,7 @@
 
 	const source = 'https://github.com/cogon-studio/owlhelper';
 	const tap = 'https://github.com/thanhhoa214/homebrew-owlhelper';
-	const download = `${tap}/releases/download/v1.0.1/OwlHelper-1.0.1.dmg`;
+	const download = `${tap}/releases/download/v1.0.2/OwlHelper-1.0.2.dmg`;
 	const title = 'OwlHelper for Mac | cogon.studio';
 	const description = 'OwlHelper is a free, open-source macOS menu bar app that dims bright PDFs, slides and web pages in Dark Mode. It processes each display locally.';
 </script>
@@ -25,7 +25,7 @@
 			<h1>Dim the page.<br />Keep the rest.</h1>
 			<p class="intro">A white PDF can light up your whole desk. OwlHelper finds large bright areas in Dark Mode and softens them while leaving the rest of your screen alone.</p>
 			<div class="links">
-				<a class="download" href={download}>Download for Mac</a>
+				<a class="download" href={download}>Download 1.0.2 for Mac</a>
 				<a href="#install">Install with Homebrew</a>
 			</div>
 			<p class="meta">Free and <a href={source}>open source</a> under the <a href={`${source}/blob/main/LICENSE`}>MIT license</a>.<br />macOS 14+ · Apple silicon and Intel</p>
@@ -39,6 +39,7 @@
 			<p><strong>Dim</strong> softens the white background of a document, slide or web page. Use the strength slider in the menu bar to find a comfortable level.</p>
 			<p><strong>Invert</strong> turns a white page dark and black text light. It also reverses colors in photos, charts and video inside the detected area. Choose Dim when color matters.</p>
 			<p>OwlHelper checks each display separately. Auto refresh speeds up to 30 Hz on the display you scroll, then drops to 1 Hz. Unchanged frames skip drawing.</p>
+			<p>Switch apps and OwlHelper checks the new window right away. When you switch back, it can reuse the last matching layout while drawing fresh pixels.</p>
 		</div>
 	</section>
 
